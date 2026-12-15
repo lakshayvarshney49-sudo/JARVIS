@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>J.A.R.V.I.S. – a private AI assistant for Windows</title>
+<meta name="claude:search" content="Homepage for J.A.R.V.I.S., a voice-controlled desktop AI assistant for Windows. It runs its language model and speech recognition locally, asks approval before each action, and explains installation and data handling. Dark, glowing blue HUD style. Similar to a local Siri or Cortana alternative.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="J.A.R.V.I.S. is a voice-driven desktop AI assistant for Windows that runs locally and asks permission before every action.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Rajdhani:wght@600;700&display=swap">
+<style>
+:root{--bg:#eef4f7;--surface:#fff;--ink:#0c2230;--muted:#44606f;--line:#c9dbe4;--accent:#006c8c;--glow:#00a6d6;--warn:#8a4b00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06121a;--surface:#0b1d29;--ink:#e3f2f9;--muted:#93b0bf;--line:#173245;--accent:#4fd6ff;--glow:#4fd6ff;--warn:#ffc15e}}
+:root[data-theme="dark"]{--bg:#06121a;--surface:#0b1d29;--ink:#e3f2f9;--muted:#93b0bf;--line:#173245;--accent:#4fd6ff;--glow:#4fd6ff;--warn:#ffc15e}
+*,*::before,*::after{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Rajdhani","Segoe UI",system-ui,sans-serif;line-height:1.15;letter-spacing:.01em;margin:0}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;flex-wrap:wrap}
+.brand{font:700 1.5rem "Rajdhani",system-ui,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--glow);box-shadow:0 0 14px var(--glow),inset 0 0 8px var(--glow)}
+nav a{margin-left:18px;color:var(--muted);text-decoration:none}nav a:hover,nav a[aria-current]{color:var(--accent);text-decoration:underline}
+main{padding:44px 0 56px}
+h1{font-size:clamp(2.3rem,7vw,3.6rem);font-weight:700}h2{font-size:1.7rem;font-weight:700;margin:2.4rem 0 .6rem}h3{font-size:1.2rem;margin:1.4rem 0 .3rem}
+p,ul,ol{margin:.7rem 0}ul,ol{padding-left:1.3rem}li{margin:.3rem 0}
+.lede{font-size:1.2rem;color:var(--muted);max-width:60ch}.meta{color:var(--muted);font-size:.95rem}
+.callout{border-left:4px solid var(--glow);background:var(--surface);padding:14px 18px;margin:1.4rem 0;border-radius:0 8px 8px 0}
+.callout.warn{border-color:var(--warn)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin:1.6rem 0}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;border:2px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:"Rajdhani",sans-serif;font-size:1.05rem}
+.hero{display:grid;grid-template-columns:1fr;gap:28px}
+.say{font:600 1.35rem "Rajdhani",sans-serif;color:var(--accent);border:1px solid var(--line);background:var(--surface);padding:14px 18px;border-radius:10px;display:inline-block;margin:.4rem 0}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.95rem}footer a{margin-right:16px}
+code{font:.92em ui-monospace,Consolas,monospace;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+@media (prefers-reduced-motion:no-preference){.dot{animation:pulse 3.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 5px var(--glow),inset 0 0 3px var(--glow)}}}
+@media print{header.top nav,.btnrow{display:none}body{background:#fff;color:#000}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="https://lakshayvarshney49-sudo.github.io/jarvis/"><span class="dot" aria-hidden="true"></span>J.A.R.V.I.S.</a><nav aria-label="Site"><a href="https://lakshayvarshney49-sudo.github.io/jarvis/" aria-current="page">Home</a><a href="https://lakshayvarshney49-sudo.github.io/jarvis/privacy.html">Privacy</a><a href="https://lakshayvarshney49-sudo.github.io/jarvis/terms.html">Terms</a></nav></div></header>
+<main><div class="wrap">
+<div class="hero"><div>
+<h1>An assistant that lives on your PC and asks before it acts.</h1>
+<p class="lede">J.A.R.V.I.S. is a voice-driven desktop assistant for Windows. The language model and speech recognition run on your own machine, so your conversations and voice stay with you.</p>
+<p class="say">“Jarvis, set a timer for ten minutes.”</p>
+<div class="btnrow"><a class="btn primary" href="#install">How to install</a><a class="btn" href="https://lakshayvarshney49-sudo.github.io/jarvis/privacy.html">Privacy Policy</a><a class="btn" href="https://lakshayvarshney49-sudo.github.io/jarvis/terms.html">Terms of Service</a></div>
+</div></div>
+
+<h2>What it does</h2>
+<ul>
+<li><strong>Talks with you.</strong> Say “Jarvis” and speak. Replies stream in and are spoken sentence by sentence. Follow-ups work for about 12 seconds without the wake word.</li>
+<li><strong>Remembers what you ask it to.</strong> “Remember that I take my coffee black.” Memories persist across restarts, and “forget …” removes them.</li>
+<li><strong>Does things on your computer.</strong> Open apps, sites, files and folders; run timers and reminders; run shell and PowerShell commands; read, write and list files.</li>
+<li><strong>Controls your Android phone.</strong> Over USB with ADB, when you turn on USB debugging.</li>
+<li><strong>Searches the web.</strong> Through DuckDuckGo, only when you approve the search.</li>
+</ul>
+
+<h2>You approve every action</h2>
+<p>Every tool call raises an <strong>Authorize / Deny</strong> card showing a plain-English summary, the exact arguments, and a risk badge from Low to Critical. This is enforced in code, not only in the prompt.</p>
+<ul>
+<li>Approval is click-only. Voice and <code>Esc</code> can deny, never approve.</li>
+<li>Requests you don’t answer expire after 120 seconds and count as a denial.</li>
+<li>The backend listens on <code>127.0.0.1</code> only and requires a random per-launch token, so other programs and web pages can’t connect to it.</li>
+<li>Text from files, terminals and web pages is treated as data, not instructions.</li>
+</ul>
+
+<h2 id="install">Install</h2>
+<ol>
+<li>Install <strong>Python 3.10+</strong> (tick “Add to PATH”) and <strong>Ollama</strong> from <a href="https://ollama.com/download">ollama.com/download</a>.</li>
+<li>Unzip the portable build and double-click <code>JARVIS\JARVIS.exe</code>. First launch sets itself up once (a large download), then opens the HUD.</li>
+<li>Click the mic or press <code>Ctrl+Space</code> and say “Jarvis, …”.</li>
+</ol>
+<p>Shortcuts: <code>Ctrl+Alt+J</code> shows or hides JARVIS from anywhere, <code>Esc</code> cancels, <code>F11</code> is fullscreen. Closing the window hides him to the system tray.</p>
+<div class="callout warn"><strong>Windows SmartScreen may warn.</strong> The app is not code-signed. Choose <em>More info</em>, then <em>Run anyway</em>, only if you got the file directly from the developer.</div>
+
+<h2>Requirements</h2>
+<div class="scroll"><table><tr><th>Item</th><th>Details</th></tr>
+<tr><td>System</td><td>Windows 64-bit. An 8 GB laptop can run the default model.</td></tr>
+<tr><td>Language model</td><td>Any Ollama model with tool support. Default: <code>qwen3:4b</code>.</td></tr>
+<tr><td>Speech recognition</td><td>Whisper (<code>base.en</code> by default), about 150 MB, downloaded once.</td></tr>
+<tr><td>Settings</td><td><code>%APPDATA%\jarvis-desktop\jarvis.config.json</code></td></tr></table></div>
+
+<h2>Your data</h2>
+<p>Memories, settings and recent history are plain files in <code>%APPDATA%\jarvis-desktop\data</code>. Delete them any time. There are no accounts, no analytics and no telemetry. Read the full <a href="https://lakshayvarshney49-sudo.github.io/jarvis/privacy.html">Privacy Policy</a> and <a href="https://lakshayvarshney49-sudo.github.io/jarvis/terms.html">Terms of Service</a>.</p>
+<p class="meta">Version 3.0.0 · Built by Lakshay Varshney</p>
+</div></main>
+<footer><div class="wrap"><a href="https://lakshayvarshney49-sudo.github.io/jarvis/">Home</a><a href="https://lakshayvarshney49-sudo.github.io/jarvis/privacy.html">Privacy Policy</a><a href="https://lakshayvarshney49-sudo.github.io/jarvis/terms.html">Terms of Service</a><p>© 2026 Lakshay Varshney. J.A.R.V.I.S. is an independent project and is not affiliated with Marvel, Disney or any film studio.</p></div></footer>
+</body></html>
